@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilim.xm — Bilim olamiga xush kelibsiz</title>
+  <meta name="description" content="Bilim.xm — Dasturlash, Matematika, Ingliz tili va Kimyo fanlaridan interaktiv misollar va testlar platformasi.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #080d1a;
+      color: white;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 8%;
+      background: #10182b;
+      border-bottom: 1px solid #25304a;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #69a5ff;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      color: #69a5ff;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 110px 20px;
+      background: linear-gradient(135deg, #101c3b, #241650);
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #69a5ff;
+    }
+
+    .hero p {
+      color: #c3cce0;
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      background: #397cff;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #245ed0;
+    }
+
+    .courses {
+      padding: 65px 8%;
+    }
+
+    .courses h2 {
+      font-size: 32px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .course-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: #151f35;
+      padding: 28px;
+      border: 1px solid #283858;
+      border-radius: 15px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: #5595ff;
+    }
+
+    .card .emoji {
+      font-size: 42px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #aab7ce;
+      line-height: 1.6;
+    }
+
+    .quiz-section {
+      display: none;
+      max-width: 680px;
+      margin: 0 auto 70px auto;
+      padding: 30px;
+      background: #151f35;
+      border: 1px solid #397cff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #283858;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-header h3 {
+      color: #69a5ff;
+      font-size: 22px;
+    }
+
+    .close-btn {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .question-text {
+      font-size: 19px;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: #10182b;
+      color: white;
+      border: 1px solid #283858;
+      padding: 14px 18px;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .option-btn:hover {
+      border-color: #69a5ff;
+      background: #1a2642;
+    }
+
+    .feedback {
+      margin-top: 18px;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .next-btn {
+      display: none;
+      margin-top: 18px;
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #10182b;
+      color: #aab7ce;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      nav a {
+        margin: 0 7px;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .quiz-section {
+        margin: 0 5% 50px 5%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">Bilim.xm</div>
+
+    <nav>
+      <a href="#">Bosh sahifa</a>
+      <a href="#courses">Kurslar</a>
+      <a href="#about">Biz haqimizda</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Bilim bilan <span>kelajak sari!</span></h1>
+
+    <p>
+      O‘rganing, rivojlaning va o‘z kelajagingizni yarating.
+      Bilim.xm siz bilan!
+    </p>
+
+    <button class="btn" onclick="startLearning()">
+      O‘rganishni boshlash →
+    </button>
+  </section>
+
+  <section class="courses" id="courses">
+    <h2>Bizning fanlarimiz</h2>
+
+    <div class="course-list">
+
+      <div class="card" onclick="openQuiz('dasturlash')">
+        <div class="emoji">💻</div>
+        <h3>Dasturlash</h3>
+        <p>HTML, CSS va JavaScript orqali
+        dasturlashni o‘rganing.</p>
+      </div>
+
+      <div class="card" onclick="openQuiz('matematika')">
+        <div class="emoji">📐</div>
+        <h3>Matematika</h3>
+        <p>Mantiqiy fikrlash va matematik
+        bilimlaringizni oshiring.</p>
+      </div>
+
+      <div class="card" onclick="openQuiz('ingliz')">
+        <div class="emoji">🇬🇧</div>
+        <h3>Ingliz tili</h3>
+        <p>Yangi tilni o‘rganing va
+        bilimlaringizni rivojlantiring.</p>
+      </div>
+
+      <div class="card" onclick="openQuiz('kimyo')">
+        <div class="emoji">🧪</div>
+        <h3>Kimyo</h3>
+        <p>Kimyo olamining qiziqarli
+        sirlarini kashf eting.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="quiz-section" id="quiz-box">
+    <div class="quiz-header">
+      <h3 id="quiz-title">Fan nomi</h3>
+      <button class="close-btn" onclick="closeQuiz()">Yopish ✖</button>
+    </div>
+
+    <p class="question-text" id="question-text"></p>
+    <div class="options-list" id="options-list"></div>
+    <p class="feedback" id="feedback"></p>
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">Keyingi misol →</button>
+  </section>
+
+  <footer id="about">
+    © 2026 Bilim.xm — Barcha huquqlar himoyalangan.
+  </footer>
+
+  <script>
+    function startLearning() {
+      document.getElementById("courses").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+    const quizData = {
+      dasturlash: {
+        title: "💻 Dasturlash — Misollar",
+        questions: [
+          {
+            q: "1. Veb-sahifaga havola (link) qoʻshish uchun qaysi HTML tegi ishlatiladi?",
+            options: ["<link>", "<a>", "<href>", "<url>"],
+            answer: 1
+          },
+          {
+            q: "2. CSS da matn rangini oʻzgartirish uchun qaysi xususiyat yoziladi?",
+            options: ["text-color", "font-color", "color", "background"],
+            answer: 2
+          },
+          {
+            q: "3. JavaScript da oʻzgaruvchi eʼlon qilish uchun qaysi kalit soʻz ishlatiladi?",
+            options: ["let", "int", "string", "def"],
+            answer: 0
+          }
+        ]
+      },
+      matematika: {
+        title: "📐 Matematika — Misollar",
+        questions: [
+          {
+            q: "1. Tenglamani yeching: 4x - 8 = 20",
+            options: ["x = 3", "x = 5", "x = 7", "x = 12"],
+            answer: 2
+          },
+          {
+            q: "2. Tomoni 6 sm boʻlgan kvadratning yuzini toping.",
+            options: ["12 sm²", "24 sm²", "36 sm²", "48 sm²"],
+            answer: 2
+          },
+          {
+            q: "3. 144 sonining kvadrat ildizi nechaga teng?",
+            options: ["11", "12", "13", "14"],
+            answer: 1
+          }
+        ]
+      },
+      ingliz: {
+        title: "🇬🇧 Ingliz tili — Misollar",
+        questions: [
+          {
+            q: "1. 'Success' soʻzining oʻzbekcha tarjimasi nima?",
+            options: ["Harakat", "Muvaffaqiyat", "Bilim", "Kelajak"],
+            answer: 1
+          },
+          {
+            q: "2. Boʻsh joyni toʻldiring: They ___ playing football now.",
+            options: ["is", "am", "are", "be"],
+            answer: 2
+          },
+          {
+            q: "3. 'Book' soʻzining koʻplik shakli qaysi?",
+            options: ["Bookes", "Books", "Bookies", "Book"],
+            answer: 1
+          }
+        ]
+      },
+      kimyo: {
+        title: "🧪 Kimyo — Misollar",
+        questions: [
+          {
+            q: "1. Oltinning kimyoviy belgisi qaysi?",
+            options: ["Ag", "Fe", "Au", "Cu"],
+            answer: 2
+          },
+          {
+            q: "2. Karbonat angidrid gazining formulasi qaysi?",
+            options: ["CO", "CO2", "H2O", "CH4"],
+            answer: 1
+          },
+          {
+            q: "3. Mendeleyev davriy jadvalida 1-oʻrinda qaysi element turadi?",
+            options: ["Geliy", "Kislorod", "Vodorod", "Azot"],
+            answer: 2
+          }
+        ]
+      }
+    };
+
+    let currentSubject = "";
+    let currentIndex = 0;
+
+    function openQuiz(subject) {
+      currentSubject = subject;
+      currentIndex = 0;
+      const quizBox = document.getElementById("quiz-box");
+      quizBox.style.display = "block";
+      document.getElementById("quiz-title").innerText = quizData[subject].title;
+      loadQuestion();
+      quizBox.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function loadQuestion() {
+      const item = quizData[currentSubject].questions[currentIndex];
+      document.getElementById("question-text").innerText = item.q;
+      document.getElementById("feedback").innerText = "";
+      document.getElementById("next-btn").style.display = "none";
+
+      const optionsList = document.getElementById("options-list");
+      optionsList.innerHTML = "";
+
+      item.options.forEach((opt, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
